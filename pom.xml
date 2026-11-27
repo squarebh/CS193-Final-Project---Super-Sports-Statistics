@@ -1,0 +1,51 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.supersports</groupId> <!-- Organization Namespace -->
+    <artifactId>super-sports-statistics</artifactId> <!-- Project Name -->
+    <version>1.0-SNAPSHOT</version> <!-- Current Version -->
+
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source> <!-- Java version for compilation -->
+        <maven.compiler.target>21</maven.compiler.target> <!-- JVM generation version -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding> <!-- For consistent file reading -->
+    </properties>
+
+    <dependencies>
+        <!-- Jackson for JSON processing  -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId> <!-- For JSON parsing and reading/writing -->
+            <version>2.17.0</version>
+        </dependency>
+
+        <!-- JUnit 5 for testing -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId> <!-- For testing -->
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Executable JAR configuration, customizing plugin -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId> <!-- For bundling compiled class files -->
+                <version>3.3.0</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>Main</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
