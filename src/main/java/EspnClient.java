@@ -34,9 +34,18 @@ public class EspnClient {
         JsonNode root = mapper.readTree(json);
         JsonNode items = root.path("items");
         if (items.isArray() && !items.isEmpty()) {
-            String id = items.get(0).path("id").asText(""); // Extracts the ID of the first search result, defaulting to an empty string if not present
-            if (!id.isBlank()) {
-                return Optional.of(id);
+            // Prefer a result whose league explicitly matches the requested sport
+            for (JsonNode item : items) {
+                String league = item.path("league").asText("");
+                String id = item.path("id").asText("");
+                if (!id.isBlank() && league.equalsIgnoreCase(sport.getLeaguePath())) {
+                    return Optional.of(id);
+                }
+            }
+            // Fallback to the first result if league metadata wasn't included
+            String firstId = items.get(0).path("id").asText(""); // Extracts the ID of the first search result, ensuring that it is not blank before returning it as an Optional
+            if (!firstId.isBlank()) {
+                return Optional.of(firstId);
             }
         }
         return Optional.empty();
