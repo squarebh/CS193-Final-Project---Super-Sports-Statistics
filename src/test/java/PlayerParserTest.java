@@ -16,4 +16,22 @@ public class PlayerParserTest {
             assertEquals("17.4", player.getStats().get("PTS"));
         }
     }
+
+    // Test to ensure that the PlayerParser correctly handles a JSON input with missing stats, verifying that it does not throw an exception and returns a Player object with an empty stats map
+    @Test
+    void handlesMissingStatsGracefully() throws Exception {
+        String minimalJson = """
+                {
+                  "athlete": {
+                    "id": "999",
+                    "displayName": "Test Player"
+                  }
+                }
+                """;
+        Player player = PlayerParser.parse(minimalJson, Sport.NFL);
+        assertEquals("999", player.getId());
+        assertEquals("Test Player", player.getName());
+        assertEquals("Free Agent", player.getTeam());
+        assertTrue(player.getStats().isEmpty());
+    }
 }

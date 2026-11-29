@@ -114,7 +114,7 @@ public class Main {
         System.out.println("\n----------------------------------------");
         System.out.println(player.getName() + " (#" + player.getJersey() + ", "
                 + player.getPosition() + ") - " + player.getTeam());
-        System.out.println("Stats (" + player.getSeasonLabel());
+        System.out.println("Stats (" + player.getSeasonLabel() + ")");
         System.out.println("----------------------------------------");
         if (player.getStats().isEmpty()) {
             System.out.println("  No current season stats available.");

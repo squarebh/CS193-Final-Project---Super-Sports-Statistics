@@ -8,23 +8,97 @@ For me, watching sports is more than just my team winning; instead, I love analy
 
 ## How It Works
 
-I am going to build a website that allows users to find any players statistics in any sport supported by the website. They can also filter each players statistics for specific numbers and see if their recent statistics are over or under that number.
+The MVP is an interactive Java CLI application:
+1. On startup, the app loads any previously searched players from local JSON cache files in `data/`.
+2. The user chooses a sport (`NBA`, `NFL`, or `MLB`) and enters a player's name.
+3. If the player is already cached locally, their stats load immediately without a network call.
+4. Otherwise, `EspnClient` queries ESPN's public search API to find the athlete's ID, fetches their season stats via `HttpClient`, parses the JSON with Jackson into a `Player` object, saves it to the local cache, and prints a formatted stat table.
+
+![System Diagram]
+(docs/Super%20Sports%20Statistics%20System%20Diagram.png)
 
 ## Tech Stack
 
-I am going to be writing in mostly java. I will be using the HttpClient library, the Jackson processing library, JUnit, standard java libraries, and exception imports. For the MVP, I will be storing data in a JSON file. For external sources, I will be using ESPN's public JSON endpoints accessed through HTTPS with HttpClient GET requests.
+* **Language:** Java 21
+* **Build Tool:** Apache Maven
+* **HTTP Client:** `java.net.http.HttpClient` (Java standard library)
+* **JSON Processing:** Jackson (`jackson-databind` 2.17.0)
+* **Testing:** JUnit 5 (`junit-jupiter` 5.10.2)
+* **External Data Source:** ESPN public JSON endpoints (`site.web.api.espn.com`)
+* **Storage:** Local JSON cache files (`data/player_ids.json`, `data/player_stats.json`)
 
-## MVP Scope
--Support at least NBA, NFL, and MLB\
--Support searching for a specific player’s stats\
--Support all statistics which are provided by the ESPN tracked stats for all supported sports
+## Setup & Usage
+
+### Prerequisites
+* **Java 21** (JDK 21)
+* **Apache Maven** (3.8+)
+* **Git**
+
+*(On Ubuntu/WSL: `sudo apt update && sudo apt install -y openjdk-21-jdk maven git`)*
+
+### 1. Clone and Build
+```bash
+git clone https://github.com/squarebh/CS193-Final-Project---Super-Sports-Statistics.git
+cd CS193-Final-Project---Super-Sports-Statistics
+mvn test
+```
+
+### 2. Run the Application
+```bash
+mvn compile exec:java -Dexec.mainClass="Main"
+```
+
+### Example Input & Output
+```text
+========================================
+   Welcome to Super Sports Statistics!   
+Select a sport:
+  1) NBA
+  2) NFL
+  3) MLB
+  0) Exit
+> 1
+Enter player name: LeBron James
+Searching NBA for "LeBron James"...
+----------------------------------------
+LeBron James (#23, F) - Philadelphia 76ers
+Stats (2026-27 regular season stats)
+----------------------------------------
+  PTS:         17.4
+  REB:         6.9
+  AST:         6.8
+  FG%:         49.3
+Search another player? (y/n): y
+Select a sport:
+  1) NBA
+  2) NFL
+  3) MLB
+  0) Exit
+> 1
+Enter player name: lebron james
+(Loaded from local cache - no network request made)
+...
+```
 
 ## Roadmap
 
--Support sports like NHL and WNBA\
--Filtering for players based off of jersey numbers\
--Add statistics for overall teams, not just players - like team totals, total shots, etc.\
--Pulling statistics from other websites, like Yahoo Sports, Fox Sports, and CBS Sports (3.0+?)
+### MVP (Completed)
+- [x] Set up Maven project structure, `.gitignore`, and Java 21 build
+- [x] Fetch raw JSON from ESPN public endpoints using `HttpClient`
+- [x] Parse ESPN JSON responses with Jackson into `Player` and `Sport` models
+- [x] Search players by name across NBA, NFL, and MLB
+- [x] Build interactive CLI menu with input validation and error handling
+- [x] Cache player IDs and stats locally in `data/` JSON files
+- [x] Write JUnit 5 unit tests for JSON parsing and local caching
+
+### Future (Version 2.0+)
+- [ ] Build a web interface / website powered by the Java backend
+- [ ] Support additional leagues such as NHL and WNBA
+- [ ] Filter players by jersey number
+- [ ] Add team-level totals and statistics
+- [ ] Support additional data sources (Yahoo Sports, Fox Sports, CBS Sports)
+
+## Demo
 
 ## Author
 
