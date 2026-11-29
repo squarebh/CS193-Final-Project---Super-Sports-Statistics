@@ -10,6 +10,14 @@ public class Main {
         System.out.println("   Welcome to Super Sports Statistics!   ");
 
         EspnClient client = new EspnClient();
+        PlayerCache cache = new PlayerCache();
+        try { // Attempt to load the player cache from disk, if it exists, to avoid
+              // unnecessary API calls and improve performance
+            cache.load();
+        } catch (IOException e) {
+            System.out.println("Warning: Could not load cache (" + e.getMessage() + "). Starting fresh.");
+        }
+
         try (Scanner scanner = new Scanner(System.in)) {
             boolean keepRunning = true;
             while (keepRunning) {
@@ -18,14 +26,15 @@ public class Main {
                     break; // Stop if user chose Exit
                 }
                 String playerName = promptPlayerName(scanner);
-                searchAndDisplay(client, selectedSport.get(), playerName);
+                searchAndDisplay(client, cache, selectedSport.get(), playerName);
                 keepRunning = promptContinue(scanner);
             }
         }
         System.out.println("Thanks for using Super Sports Statistics. Goodbye!");
     }
 
-    // Prompts the user for a sport selection, returning an Optional containing the selected Sport or empty if the user chooses to exit
+    // Prompts the user for a sport selection, returning an Optional containing the
+    // selected Sport or empty if the user chooses to exit
     private static Optional<Sport> promptSport(Scanner scanner) {
         while (true) {
             System.out.println("\nSelect a sport:");
@@ -50,7 +59,8 @@ public class Main {
         }
     }
 
-    // Prompts the user for a player name, ensuring that the input is not blank, and returns the trimmed player name
+    // Prompts the user for a player name, ensuring that the input is not blank, and
+    // returns the trimmed player name
     private static String promptPlayerName(Scanner scanner) {
         while (true) {
             System.out.print("Enter player name: ");
@@ -63,15 +73,33 @@ public class Main {
     }
 
     // Searches for a player by name and sport, printing the player's details and stats if found, or an error message if not found
-    private static void searchAndDisplay(EspnClient client, Sport sport, String playerName) {
-        System.out.println("Searching " + sport + " for \"" + playerName + "\"...");
+    private static void searchAndDisplay(EspnClient client, PlayerCache cache, Sport sport, String playerName) {
         try {
+            Optional<String> cachedId = cache.getPlayerId(sport, playerName);
+            if (cachedId.isPresent()) { // If the player ID is already cached, attempt to retrieve the player's stats from the cache
+                Optional<Player> cachedPlayer = cache.getPlayerStats(sport, cachedId.get());
+                if (cachedPlayer.isPresent()) {
+                    System.out.println("(Loaded from local cache - no network request made)");
+                    printPlayer(cachedPlayer.get());
+                    return;
+                }
+                // Fetching the stats from the API and updating the cache if the player ID was cached but the stats weren't
+                System.out.println("Fetching " + sport + " stats for cached ID " + cachedId.get() + "...");
+                Player player = client.fetchPlayerStats(cachedId.get(), sport);
+                cache.savePlayer(sport, playerName, player);
+                printPlayer(player);
+                return;
+            }
+
+            System.out.println("Searching " + sport + " for \"" + playerName + "\"...");
             Optional<Player> result = client.searchPlayer(playerName, sport);
             if (result.isEmpty()) {
                 System.out.println("Player not found: \"" + playerName + "\" in " + sport + ".");
                 return;
             }
-            printPlayer(result.get());
+            Player player = result.get();
+            cache.savePlayer(sport, playerName, player);
+            printPlayer(player);
         } catch (IOException e) {
             System.out.println("Network/API error: Could not reach ESPN (" + e.getMessage() + ").");
         } catch (InterruptedException e) {
@@ -80,7 +108,8 @@ public class Main {
         }
     }
 
-    // Prints the player's details and stats in a readable format, including name, jersey number, position, team, and season stats
+    // Prints the player's details and stats in a readable format, including name,
+    // jersey number, position, team, and season stats
     private static void printPlayer(Player player) {
         System.out.println("\n----------------------------------------");
         System.out.println(player.getName() + " (#" + player.getJersey() + ", "
@@ -97,7 +126,8 @@ public class Main {
         }
     }
 
-    // Prompts the user to continue searching for another player or exit, returning true if the user wants to continue, or false if they want to exit
+    // Prompts the user to continue searching for another player or exit, returning
+    // true if the user wants to continue, or false if they want to exit
     private static boolean promptContinue(Scanner scanner) {
         while (true) {
             System.out.print("\nSearch another player? (y/n): ");

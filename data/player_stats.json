@@ -1,0 +1,82 @@
+{
+  "NFL:4030899" : {
+    "id" : "4030899",
+    "name" : "Spencer Brown",
+    "sport" : "NFL",
+    "team" : "Buffalo Bills",
+    "position" : "OT",
+    "jersey" : "79",
+    "seasonLabel" : "2026 regular season stats",
+    "stats" : { }
+  },
+  "NFL:3051324" : {
+    "id" : "3051324",
+    "name" : "Dion Dawkins",
+    "sport" : "NFL",
+    "team" : "Buffalo Bills",
+    "position" : "OT",
+    "jersey" : "73",
+    "seasonLabel" : "2026 regular season stats",
+    "stats" : { }
+  },
+  "NBA:5142718" : {
+    "id" : "5142718",
+    "name" : "AJ Dybantsa",
+    "sport" : "NBA",
+    "team" : "Washington Wizards",
+    "position" : "F",
+    "jersey" : "4",
+    "seasonLabel" : "2026-27 regular season stats",
+    "stats" : {
+      "PTS" : "16.7",
+      "REB" : "7.1",
+      "AST" : "3.1",
+      "FG%" : "41.3"
+    }
+  },
+  "NBA:4432808" : {
+    "id" : "4432808",
+    "name" : "James Wiseman",
+    "sport" : "NBA",
+    "team" : "New York Knicks",
+    "position" : "C",
+    "jersey" : "35",
+    "seasonLabel" : "2026-27 regular season stats",
+    "stats" : {
+      "PTS" : "3.3",
+      "REB" : "3.2",
+      "AST" : "0.2",
+      "FG%" : "59.1"
+    }
+  },
+  "NFL:4331768" : {
+    "id" : "4331768",
+    "name" : "Jonathan Owens",
+    "sport" : "NFL",
+    "team" : "Indianapolis Colts",
+    "position" : "S",
+    "jersey" : "38",
+    "seasonLabel" : "2026 regular season stats",
+    "stats" : {
+      "SOLO" : "6",
+      "FF" : "0",
+      "INT" : "0",
+      "PD" : "0"
+    }
+  },
+  "MLB:30836" : {
+    "id" : "30836",
+    "name" : "Mike Trout",
+    "sport" : "MLB",
+    "team" : "Los Angeles Angels",
+    "position" : "CF",
+    "jersey" : "27",
+    "seasonLabel" : "2026 season stats",
+    "stats" : {
+      "AVG" : ".242",
+      "HR" : "22",
+      "RBI" : "54",
+      "OPS" : ".803"
+    }
+  }
+}

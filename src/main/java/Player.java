@@ -1,3 +1,5 @@
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -12,9 +14,9 @@ public class Player {
     private final String seasonLabel;
     private final Map<String, String> stats; // Using LinkedHashMap to maintain insertion order of stats
 
-    public Player(String id, String name, Sport sport, String team,
-            String position, String jersey, String seasonLabel,
-            Map<String, String> stats) {
+    public Player(@JsonProperty("id") String id, @JsonProperty("name") String name, @JsonProperty("sport") Sport sport, @JsonProperty("team") String team,
+            @JsonProperty("position") String position, @JsonProperty("jersey") String jersey, @JsonProperty("seasonLabel") String seasonLabel,
+            @JsonProperty("stats") Map<String, String> stats) {
         this.id = id;
         this.name = name;
         this.sport = sport;
