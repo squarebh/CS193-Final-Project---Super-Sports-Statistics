@@ -33,6 +33,13 @@
 
     <build>
         <plugins>
+            <!-- JUnit 5 test runner support -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.2.5</version>
+            </plugin>
+
             <!-- Executable JAR configuration, customizing plugin -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
