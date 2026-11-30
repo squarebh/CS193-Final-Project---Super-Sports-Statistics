@@ -10,7 +10,7 @@ For me, watching sports is more than just my team winning; instead, I love analy
 
 The MVP is an interactive Java CLI application:
 1. On startup, the app loads any previously searched players from local JSON cache files in `data/`.
-2. The user chooses a sport (`NBA`, `NFL`, or `MLB`) and enters a player's name.
+2. The user chooses a sport (`NBA`, `NFL`, `MLB`, `NHL`, or `WNBA`) and enters a player's name.
 3. If the player is already cached locally, their stats load immediately without a network call.
 4. Otherwise, `EspnClient` queries ESPN's public search API to find the athlete's ID, fetches their season stats via `HttpClient`, parses the JSON with Jackson into a `Player` object, saves it to the local cache, and prints a formatted stat table.
 
@@ -92,7 +92,7 @@ Enter player name: lebron james
 
 ### Future (Version 2.0+)
 - [ ] Build a web interface / website powered by the Java backend
-- [ ] Support additional leagues such as NHL and WNBA
+- [X] Support additional leagues such as NHL and WNBA
 - [ ] Filter players by jersey number
 - [ ] Add team-level totals and statistics
 - [ ] Support additional data sources (Yahoo Sports, Fox Sports, CBS Sports)
