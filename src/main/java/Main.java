@@ -41,6 +41,8 @@ public class Main {
             System.out.println("  1) NBA");
             System.out.println("  2) NFL");
             System.out.println("  3) MLB");
+            System.out.println("  4) NHL");
+            System.out.println("  5) WNBA");
             System.out.println("  0) Exit");
             System.out.print("> ");
             String input = scanner.nextLine().trim().toUpperCase();
@@ -51,10 +53,14 @@ public class Main {
                     return Optional.of(Sport.NFL);
                 case "3", "MLB":
                     return Optional.of(Sport.MLB);
+                case "4", "NHL":
+                    return Optional.of(Sport.NHL);
+                case "5", "WNBA":
+                    return Optional.of(Sport.WNBA);
                 case "0", "EXIT", "QUIT", "Q":
                     return Optional.empty();
                 default:
-                    System.out.println("Invalid choice. Please enter 1 (NBA), 2 (NFL), 3 (MLB), or 0 (Exit).");
+                    System.out.println("Invalid choice. Please enter 1 (NBA), 2 (NFL), 3 (MLB), 4 (NHL), 5 (WNBA), or 0 (Exit).");
             }
         }
     }
