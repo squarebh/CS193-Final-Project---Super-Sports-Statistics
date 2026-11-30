@@ -14,7 +14,7 @@ The MVP is an interactive Java CLI application:
 3. If the player is already cached locally, their stats load immediately without a network call.
 4. Otherwise, `EspnClient` queries ESPN's public search API to find the athlete's ID, fetches their season stats via `HttpClient`, parses the JSON with Jackson into a `Player` object, saves it to the local cache, and prints a formatted stat table.
 
-![System Diagram](docs/Super%20Sports%20Statistics%20System%20Diagram.png)
+![System Diagram](docs/Super%20Sports%20Statistics%20System%20Diagram%20Final.png)
 
 ## Tech Stack
 
